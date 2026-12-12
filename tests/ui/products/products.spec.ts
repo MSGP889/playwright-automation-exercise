@@ -1,5 +1,4 @@
 import { test, expect } from '@fixtures/base';
-import { ProductsPage } from '@pages/ProductsPage';
 
 test.describe("products Page", { tag: '@regression' }, () => {
 
@@ -29,7 +28,7 @@ test.describe("products Page", { tag: '@regression' }, () => {
         await expect(productsPage.brandsHeading).toBeVisible();
     });
 
-    test("Search for Product", async ({ productsPage }) => {
+    test("Searching for Top shows matching products", async ({ productsPage }) => {
         await productsPage.searchBox.fill("Top");
         await productsPage.searchBtn.click();
         await expect(productsPage.searchedHeading).toBeVisible();
@@ -88,7 +87,6 @@ test.describe("products Page", { tag: '@regression' }, () => {
     test('Search runs when the enter key is pressed', { annotation: { type: 'issue', description: 'known bug: Enter doesnot the submit the product search' }, }, async ({ productsPage, page }) => {
 
         test.fail();
-        await productsPage.navigateToProductsPage();
         await productsPage.searchBox.fill("Top");
         await productsPage.searchBox.press('Enter');
         await expect(page).toHaveURL(/search=top/);

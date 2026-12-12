@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
-import { ProductsPage } from '../pages/ProductsPage';
-import { ProductDetailsPage } from '../pages/ProductDetailsPage';
+import { HomePage } from '@pages/HomePage';
+import { ProductsPage } from '@pages/ProductsPage';
+import { ProductDetailsPage } from '@pages/ProductDetailsPage';
 import { SignupPage } from '@pages/SignupPage';
 import { LoginPage } from '@pages/LoginPage';
 import { CartPage } from '@pages/CartPage';

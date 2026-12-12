@@ -1,5 +1,4 @@
 import { test, expect } from '@fixtures/base';
-import { FooterComponent } from '@pages/components/FooterComponent';
 
 test.describe('Cart', { tag: '@regression' }, () => {
 
