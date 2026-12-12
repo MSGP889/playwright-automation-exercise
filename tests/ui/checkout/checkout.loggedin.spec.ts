@@ -62,6 +62,6 @@ test.describe('Checkout (logged in)', { tag: '@regression' }, () => {
         const download = await downloadPromise;
 
         expect(download.suggestedFilename()).toBe('invoice.txt');
-        console.log(download.suggestedFilename());
+        expect(download.url()).toMatch(/\/download_invoice\/\d+/);
     });
 });

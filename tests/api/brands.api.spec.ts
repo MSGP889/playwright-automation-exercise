@@ -9,7 +9,6 @@ test.describe('Brands API', { tag: '@regression' }, () => {
         expect(Array.isArray(body.brands)).toBe(true);
         expect(body.brands.length).toBeGreaterThan(0);
         const firstBrand = await body.brands[0];
-        console.log(firstBrand);
         expect(firstBrand).toHaveProperty('id');
         expect(firstBrand).toHaveProperty('brand');
     });
