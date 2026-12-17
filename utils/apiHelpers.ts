@@ -1,12 +1,14 @@
 import { APIRequestContext, APIResponse, expect } from '@playwright/test';
 import { UserData } from '@utils/userData';
 
-// Retry when the site answers 503 (heavy load); wait a little longer each time
-async function sendWithRetry(send: () => Promise<APIResponse>, attempts = 3): Promise<APIResponse> {
+// Retry when the site answers 503 (heavy load) or shows its "One moment, please..." check page
+// (HTML instead of JSON); wait a little longer each time
+async function sendWithRetry(send: () => Promise<APIResponse>, attempts = 5): Promise<APIResponse> {
     for (let i = 1; ; i++) {
         try {
             const response = await send();
-            if (response.status() !== 503 || i === attempts) return response;
+            const isHtmlPage = (await response.text()).trimStart().startsWith('<');
+            if ((response.status() !== 503 && !isHtmlPage) || i === attempts) return response;
         } catch (error) {
             if (i === attempts) throw error;
         }
@@ -20,7 +22,10 @@ async function readBody(response: APIResponse, label: string) {
     try {
         return JSON.parse(text);
     } catch {
-        throw new Error(`${label} returned non-JSON (HTTP ${response.status()}): ${text.slice(0, 200)}`);
+        const reason = text.trimStart().startsWith('<')
+            ? 'the site returned an HTML page (probably its bot check "One moment, please...") instead of JSON'
+            : 'the response is not JSON';
+        throw new Error(`${label} failed: ${reason} (HTTP ${response.status()}): ${text.slice(0, 200)}`);
     }
 }
 

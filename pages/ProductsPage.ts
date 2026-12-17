@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { gotoWithCheckRetry } from '@utils/navigation';
 
 export class ProductsPage {
     readonly page: Page;
@@ -38,7 +39,7 @@ export class ProductsPage {
     }
 
     async navigateToProductsPage() {
-        await this.page.goto('/products');
+        await gotoWithCheckRetry(this.page, '/products');
     }
 
     async openProductDetails(index: number) {

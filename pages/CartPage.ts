@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import { gotoWithCheckRetry } from '@utils/navigation';
 import { FooterComponent } from './components/FooterComponent';
 
 export class CartPage {
@@ -38,7 +39,7 @@ export class CartPage {
     totalOf(i: number) { return this.rows.nth(i).locator('.cart_total_price'); }
 
     async navigateToCartPage() {
-        await this.page.goto('/view_cart');
+        await gotoWithCheckRetry(this.page, '/view_cart');
     }
 
 }

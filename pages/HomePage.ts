@@ -1,4 +1,6 @@
 import { Page, Locator } from '@playwright/test';
+import { gotoWithCheckRetry } from '@utils/navigation';
+
 
 export class HomePage {
 
@@ -34,7 +36,7 @@ export class HomePage {
     }
 
     async navigateToHomePage() {
-        await this.page.goto('/');
+        await gotoWithCheckRetry(this.page, '/');
     }
 
     navLink(name: string): Locator {
