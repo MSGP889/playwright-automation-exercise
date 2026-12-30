@@ -3,6 +3,8 @@ import { buildUser } from '@utils/userData';
 import { createUserViaApi, deleteUserViaApi } from '@utils/apiHelpers';
 
 test.describe('User API', { tag: '@regression' }, () => {
+    // When the site blocks us, creating and deleting a user can each wait 30s between attempts
+    test.describe.configure({ timeout: 120_000 });
 
     test('POST verifyLogin with valid details returns user exists (API)', async ({ request }) => {
         const user = buildUser();

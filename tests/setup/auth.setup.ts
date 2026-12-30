@@ -3,7 +3,11 @@ import { buildUser } from '@utils/userData';
 import { createUserViaApi } from '@utils/apiHelpers';
 import fs from 'fs';
 
-setup('authenticate', async ({ homePage, loginPage, page, request }) => {
+// When the site blocks us, createUserViaApi alone can wait 30s between its attempts,
+// so the default 30s test timeout is too short here
+setup.describe.configure({ timeout: 120_000, retries: 2 });
+
+setup('authenticate',async ({ homePage, loginPage, page, request }) => {
     const user = buildUser();
     await createUserViaApi(request, user);
 

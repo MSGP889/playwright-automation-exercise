@@ -40,12 +40,13 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      testIgnore: /.*\.loggedin\.spec\.ts/,
+      // API tests do not use a browser, so they run only in chromium
+      testIgnore: [/.*\.loggedin\.spec\.ts/, /.*\.api\.spec\.ts/],
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
-      testIgnore: /.*\.loggedin\.spec\.ts/,
+      testIgnore: [/.*\.loggedin\.spec\.ts/, /.*\.api\.spec\.ts/],
       use: { ...devices['Desktop Safari'] },
     },
     {
