@@ -76,12 +76,13 @@ export const test = base.extend<MyFixtures>({
         await use(new FooterComponent(page));
     },
 
-    apiUser: async ({ request }, use) => {
+    // Own timeout: when the site blocks us, creating and deleting the user can each wait 30s
+    apiUser: [async ({ request }, use) => {
         const user = buildUser(); //building userData Values randomly
         await createUserViaApi(request, user); //Here creating user with user details
         await use(user);                      // the test runs here (telling to use the user which created in the above step)
         await deleteUserViaApi(request, user); // cleanup, runs even if the test fails
-    },
+    }, { timeout: 120_000 }],
 
 });
 
